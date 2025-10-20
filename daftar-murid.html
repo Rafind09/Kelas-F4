@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme" content="tema-2">
+  <title>Daftar Murid - XI F4 SMAN 103 Jakarta</title>
+  <style>
+    :root{--bg:#0d0d0d;--card:#151515;--ink:#f1f1f1;--muted:#b5b5b5;--line:#272727;--g1:#ffffff;--g2:#dcdcdc;--g3:#989898;--radius:18px;--container:1200px;--nav-h:85px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;overflow-x:hidden}
+    .progress-bar{position:fixed;top:var(--nav-h);left:0;height:4px;background:linear-gradient(90deg,#fff,#bbb);width:0;z-index:2999;transition:width .12s;box-shadow:0 0 12px rgba(255,255,255,.25)}
+    #particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+    nav{position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:3000;background:rgba(10,10,10,.95);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06);box-shadow:0 10px 40px rgba(0,0,0,.7)}
+    .nav-content{max-width:var(--container);height:100%;margin:0 auto;padding:0 1.25rem;display:flex;align-items:center;gap:18px}
+    .logo img{height:56px;filter:drop-shadow(0 2px 8px rgba(255,255,255,.18))}
+    .nav-links{display:flex;align-items:center;gap:.6rem;flex:1;overflow-x:auto;scrollbar-width:none}
+    .nav-links::-webkit-scrollbar{display:none}
+    .nav-links a{position:relative;white-space:nowrap;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.3px;font-size:.96rem;padding:.55rem 1.05rem;border-radius:28px}
+    .nav-links a::before{content:'';position:absolute;inset:0;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.12),transparent);opacity:0;transition:.2s}
+    .nav-links a:hover::before{opacity:1}
+    .nav-links a::after{content:'';position:absolute;left:14px;right:14px;bottom:-8px;height:2px;background:linear-gradient(90deg,#ffffff,#bfbfbf);transform:scaleX(0);transition:.22s;opacity:.6}
+    .nav-links a:hover::after{transform:scaleX(1)}
+    .nav-links a.active::after{transform:scaleX(1);opacity:1}
+    .hero{margin-top:var(--nav-h);min-height:420px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:url('images/background.jpg') center/cover;filter:brightness(.35);animation:slowZoom 26s ease-in-out infinite alternate}
+    @keyframes slowZoom{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+    .hero-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6) 60%,var(--bg) 100%);z-index:1}
+    #hero3d{position:absolute;inset:0;z-index:2;opacity:.6;mix-blend-mode:screen;pointer-events:none}
+    .hero-content{position:relative;z-index:3;text-align:center;padding:3rem 1.25rem;animation:fadeUp .9s ease;max-width:900px}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .hero h1{font-size:3.1rem;line-height:1.1;font-weight:900;letter-spacing:1.5px;margin-bottom:.6rem;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 4px 20px rgba(255,255,255,.22)}
+    .hero p{font-size:1.08rem;color:rgba(255,255,255,.9)}
+    .container{max-width:var(--container);margin:3rem auto 4rem;padding:0 1.25rem;position:relative;z-index:10}
+    .student-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+    @media(max-width:900px){.student-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.student-grid{grid-template-columns:1fr}}
+    .student-card{background:var(--card);border-radius:var(--radius);padding:1.2rem 1.4rem;border:1px solid var(--line);display:flex;align-items:center;gap:1rem;position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s, border-color .28s, opacity .3s;box-shadow:0 14px 40px rgba(0,0,0,.3);opacity:0;transform:translateY(30px) scale(.96);isolation:isolate;cursor:pointer}
+    .student-card::before{content:'';position:absolute;left:0;top:0;height:4px;width:100%;background:linear-gradient(90deg,var(--g1),var(--g3));opacity:.9;z-index:1}
+    .student-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 22px 70px rgba(0,0,0,.55),0 0 60px rgba(255,255,255,.08);border-color:rgba(255,255,255,.18)}
+    .number{min-width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--g1),var(--g3));color:#000;font-weight:900;font-size:1.05rem;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+    .name{color:#fff;font-size:1.02rem;font-weight:700}
+    .student-card.reveal{animation:reveal .45s ease forwards}
+    @keyframes reveal{to{opacity:1;transform:translateY(0) scale(1)}}
+
+    /* Styles untuk Sistem Absen Interaktif */
+    .attendance-section{margin-top:3rem}
+    .attendance-card{background:var(--card);border-radius:var(--radius);padding:2rem;border:1px solid var(--line);margin-bottom:1.5rem}
+    
+    /* Tab Navigation */
+    .tab-navigation{display:flex;gap:0.5rem;margin-bottom:2rem;border-bottom:2px solid var(--line)}
+    .tab-btn{background:transparent;border:none;padding:1rem 1.5rem;color:var(--muted);font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.3s ease}
+    .tab-btn:hover{color:var(--ink);background:rgba(255,255,255,0.05)}
+    .tab-btn.active{color:#22c55e;border-bottom-color:#22c55e;background:rgba(34,197,94,0.1)}
+    
+    /* Student Check-in Section */
+    .checkin-section{display:none}
+    .checkin-section.active{display:block}
+    .student-selector{margin-bottom:2rem}
+    .student-select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;color:var(--ink);font-size:1rem;width:300px;max-width:100%}
+    .checkin-btn{background:linear-gradient(135deg,#22c55e,#16a34a);border:none;padding:1rem 2rem;border-radius:12px;color:white;font-weight:800;cursor:pointer;font-size:1.1rem;transition:all 0.3s ease;margin-left:1rem}
+    .checkin-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(34,197,94,0.4)}
+    .checkin-btn:disabled{background:#666;cursor:not-allowed;transform:none;box-shadow:none}
+    .time-info{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);border-radius:10px;padding:1rem;margin-bottom:1rem;text-align:center}
+    .current-time{font-size:1.5rem;font-weight:bold;color:#22c55e;margin-bottom:0.5rem}
+    .deadline-info{color:var(--muted);font-size:0.9rem}
+    .status-message{padding:1rem;border-radius:10px;margin:1rem 0;text-align:center;font-weight:600}
+    .success{background:rgba(34,197,94,0.1);color:#22c55e;border:1px solid rgba(34,197,94,0.3)}
+    .warning{background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.3)}
+    .error{background:rgba(239,68,68,0.1);color:#ef4444;border:1px solid rgba(239,68,68,0.3)}
+    
+    /* Attendance Table Section */
+    .table-section{display:none}
+    .table-section.active{display:block}
+    .date-filter{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+    .date-input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0.7rem;color:var(--ink);font-size:0.9rem}
+    .filter-btn{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:none;padding:0.7rem 1.2rem;border-radius:8px;color:white;font-weight:600;cursor:pointer;transition:all 0.3s ease}
+    .filter-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(59,130,246,0.3)}
+    
+    /* Table Styles */
+    .attendance-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.3)}
+    .attendance-table th{background:linear-gradient(135deg,#333,#444);color:var(--ink);padding:1rem;text-align:left;font-weight:700;border-bottom:2px solid var(--line)}
+    .attendance-table td{padding:0.8rem 1rem;border-bottom:1px solid var(--line);transition:background 0.2s ease}
+    .attendance-table tr:hover{background:rgba(255,255,255,0.03)}
+    .attendance-table tr:last-child td{border-bottom:none}
+    .status-present{color:#22c55e;font-weight:bold}
+    .status-absent{color:#ef4444;font-weight:bold}
+    .status-late{color:#f59e0b;font-weight:bold}
+    .status-not-recorded{color:var(--muted);font-style:italic}
+    
+    /* Summary Stats */
+    .summary-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1rem;margin-top:2rem}
+    .stat-card{background:rgba(255,255,255,0.05);border-radius:10px;padding:1rem;text-align:center}
+    .stat-number{font-size:1.8rem;font-weight:bold;margin-bottom:0.3rem}
+    .stat-label{color:var(--muted);font-size:0.8rem}
+
+    @media(max-width:768px){
+        .hero h1{font-size:2rem}
+        .attendance-section{margin:2rem 0}
+        .tab-navigation{flex-wrap:wrap;justify-content:center}
+        .date-filter{justify-content:center}
+        .student-selector{text-align:center}
+        .student-select{width:100%;margin-bottom:1rem}
+        .checkin-btn{margin-left:0;width:100%}
+        .summary-stats{grid-template-columns:repeat(2,1fr)}
+        .attendance-table{font-size:0.8rem}
+        .attendance-table th, .attendance-table td{padding:0.5rem}
+    }
+  </style>
+</head>
+<body data-theme="tema-2">
+  <div class="progress-bar" id="progressBar"></div>
+  <canvas id="particles"></canvas>
+
+  <nav>
+    <div class="nav-content">
+      <div class="logo"><a href="index.html"><img src="images/logo.png" alt="Logo SMAN 103"></a></div>
+      <div class="nav-links" role="navigation" aria-label="Menu utama">
+        <a href="index.html">Halaman Utama</a>
+        <a href="struktur.html">Struktur Kelas</a>
+        <a href="daftar-murid.html" class="active" aria-current="page">Daftar Murid</a>
+        <a href="denah.html">Denah Kelas</a>
+        <a href="fasilitas.html">Fasilitas</a>
+        <a href="jadwal-mapel.html">Jadwal Mapel</a>
+        <a href="jadwal-piket.html">Jadwal Piket</a>
+        <a href="pj-mapel.html">PJ Mapel</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-fade"></div>
+    <canvas id="hero3d"></canvas>
+    <div class="hero-content">
+      <h1>Daftar Murid</h1>
+      <p>XI F4 SMAN 103 Jakarta</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="student-grid" id="studentGrid"></div>
+
+    <!-- SECTION ABSEN INTERAKTIF -->
+    <section class="attendance-section">
+      <div class="attendance-card">
+        <h3 style="text-align: center; margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+          Sistem Absen XI F4
+        </h3>
+        
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+          <button onclick="switchTab('checkin')" class="tab-btn active" id="tab-checkin">Absen Masuk</button>
+          <button onclick="switchTab('table')" class="tab-btn" id="tab-table">Lihat Data Absen</button>
+        </div>
+
+        <!-- Section Absen Masuk -->
+        <div class="checkin-section active" id="checkin-section">
+          <div class="time-info">
+            <div class="current-time" id="currentTime">--:--:--</div>
+            <div class="deadline-info">
+              <strong>Tepat waktu:</strong> sampai 06:30 WIB<br>
+              <strong>Terlambat:</strong> 06:31 - 12:00 WIB<br>
+              <strong>Batas akhir:</strong> 12:00 WIB
+            </div>
+          </div>
+
+          <div class="student-selector">
+            <label style="color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.5rem;">Pilih Nama Anda:</label>
+            <select id="studentSelect" class="student-select">
+              <option value="">-- Pilih Nama Siswa --</option>
+            </select>
+            <button onclick="checkIn()" class="checkin-btn" id="checkinBtn">Absen Sekarang</button>
+          </div>
+
+          <div id="statusMessage"></div>
+
+          <div class="summary-stats" id="todayStats">
+            <!-- Statistik hari ini -->
+          </div>
+        </div>
+
+        <!-- Section Tabel Data Absen -->
+        <div class="table-section" id="table-section">
+          <div class="date-filter">
+            <label style="color: var(--ink); font-weight: 600;">Pilih Tanggal:</label>
+            <input type="date" id="dateInput" class="date-input">
+            <button onclick="loadTableData()" class="filter-btn">Tampilkan</button>
+            <button onclick="loadWeekData()" class="filter-btn" style="background: linear-gradient(135deg,#8b5cf6,#7c3aed);">Minggu Ini</button>
+          </div>
+
+          <div id="tableContainer">
+            <!-- Tabel akan dimuat di sini -->
+          </div>
+
+          <div class="summary-stats" id="periodStats">
+            <!-- Statistik periode -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Data siswa (tampil semua)
+    const students=[
+      {no:1,name:'Aisha Nazli Amiera'},{no:2,name:'Andra Dwi Hafizh Arrizky'},{no:3,name:'Angeline Cordelia Simarmata'},
+      {no:4,name:'Assyfa Indri Maulani'},{no:5,name:'Athar Pasha Fahrezi'},{no:6,name:'Barry Muhammad Harun'},
+      {no:7,name:'Bona Hasian Hutahaean'},{no:8,name:'Cannigia Callusa Puya A.F'},{no:9,name:'Clara Raulina Panjaitan'},
+      {no:10,name:'Deandra Mauliana Rafiansya'},{no:11,name:'Exaudina Meightamaro T.'},{no:12,name:'Felicia Angelica'},
+      {no:13,name:'Felix Samuel Tobing'},{no:14,name:'Fino Aldiansyah'},{no:15,name:'Gadiel Darius Mario Simbolon'},
+      {no:16,name:'Ghaffy Achmad Dlan P.'},{no:17,name:'Hansean Ola Tobias'},{no:18,name:'Marcello Timoty Toga Torop'},
+      {no:19,name:'Mochamad Tio Surya Adi P.'},{no:20,name:'Mochamad Naufal Ataya'},{no:21,name:'Muhammad Al Fadillah Rasya'},
+      {no:22,name:'Muhammad Daffa'},{no:23,name:'Muhammad Kemal Rifai'},{no:24,name:'Nazri Adiansyah Lubis'},
+      {no:25,name:'Nebula Athala Hazza'},{no:26,name:'Pasha Raditya Hermansyah'},{no:27,name:'Patria Putra Wardana'},
+      {no:28,name:'Rafi Indra Prastya'},{no:29,name:'Raihan Arvan Maulana'},{no:30,name:'Rizky Mahendra'},
+      {no:31,name:'Seraffino Gerrard E. S'},{no:32,name:'Shafana Afiqoh Auni'},{no:33,name:'Syinin Adhia Salwa'},
+      {no:34,name:'Vladya Shakila'},{no:35,name:'Zahratunissa Putri'},{no:36,name:'Zyva Alesha Saadia'}
+    ];
+
+    const grid=document.getElementById('studentGrid');
+    grid.innerHTML=students.map(s=>`<div class="student-card"><div class="number">${s.no}</div><div class="name">${s.name}</div></div>`).join('');
+
+    // === SISTEM ABSEN INTERAKTIF ===
+    
+    // Database untuk menyimpan data absen (menggunakan let untuk variabel yang bisa berubah)
+    let attendanceDatabase = {};
+    
+    // Fungsi untuk mendapatkan tanggal hari ini dalam format YYYY-MM-DD
+    function getCurrentDateString() {
+        let now = new Date();
+        return now.getFullYear() + '-' + 
+               String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+               String(now.getDate()).padStart(2, '0');
+    }
+    
+    // Fungsi untuk mengecek apakah masih bisa absen (sampai jam 12:00)
+    function canStillCheckIn() {
+        let now = new Date();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let currentTimeInMinutes = hours * 60 + minutes;
+        let cutoffTime = 12 * 60; // 12:00 (batas akhir absen)
+        
+        return currentTimeInMinutes <= cutoffTime;
+    }
+    
+    // Fungsi untuk mengecek apakah masih dalam batas waktu tepat waktu (06:30)
+    function isWithinOnTimeDeadline() {
+        let now = new Date();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let currentTimeInMinutes = hours * 60 + minutes;
+        let onTimeDeadline = 6 * 60 + 30; // 06:30
+        
+        return currentTimeInMinutes <= onTimeDeadline;
+    }
+    
+    // Fungsi untuk mendapatkan status absen berdasarkan waktu
+    function getAttendanceStatus(checkInTime) {
+        let [hours, minutes] = checkInTime.split(':').map(Number);
+        let timeInMinutes = hours * 60 + minutes;
+        let onTimeDeadline = 6 * 60 + 30; // 06:30
+        
+        if (timeInMinutes <= onTimeDeadline) {
+            return 'present';
+        } else {
+            return 'late';
+        }
+    }
+    
+    // Fungsi rekursi untuk generate daftar tanggal dari sekarang sampai 2 bulan ke depan
+    function generateDateRange(startDate, endDate, dateList = []) {
+        // Base case: jika startDate sudah melebihi endDate
+        if (startDate > endDate) {
+            return dateList;
+        }
+        
+        // Tambahkan tanggal current ke list
+        let dateString = startDate.getFullYear() + '-' + 
+                        String(startDate.getMonth() + 1).padStart(2, '0') + '-' + 
+                        String(startDate.getDate()).padStart(2, '0');
+        dateList.push(dateString);
+        
+        // Recursive call untuk tanggal berikutnya
+        let nextDate = new Date(startDate);
+        nextDate.setDate(nextDate.getDate() + 1);
+        return generateDateRange(nextDate, endDate, dateList);
+    }
+    
+    // Inisialisasi database dengan tanggal-tanggal yang valid
+    function initializeAttendanceDatabase() {
+        let today = new Date();
+        let twoMonthsLater = new Date();
+        twoMonthsLater.setMonth(twoMonthsLater.getMonth() + 2);
+        
+        let dateRange = generateDateRange(today, twoMonthsLater);
+        
+        // Menggunakan for loop untuk inisialisasi setiap tanggal
+        for (let i = 0; i < dateRange.length; i++) {
+            let date = dateRange[i];
+            if (!attendanceDatabase[date]) {
+                attendanceDatabase[date] = [];
+            }
+        }
+    }
+
+    // Fungsi untuk update waktu real-time
+    function updateCurrentTime() {
+        let now = new Date();
+        let timeString = now.toLocaleTimeString('id-ID', { 
+            hour12: false,
+            timeZone: 'Asia/Jakarta'
+        });
+        
+        let timeElement = document.getElementById('currentTime');
+        if (timeElement) {
+            timeElement.textContent = timeString;
+            
+            // Update warna berdasarkan zona waktu
+            let timeInfo = timeElement.parentElement;
+            if (isWithinOnTimeDeadline()) {
+                // Zona tepat waktu (hijau)
+                timeInfo.style.background = 'rgba(34,197,94,0.1)';
+                timeInfo.style.borderColor = 'rgba(34,197,94,0.3)';
+                timeElement.style.color = '#22c55e';
+            } else if (canStillCheckIn()) {
+                // Zona terlambat (kuning)
+                timeInfo.style.background = 'rgba(245,158,11,0.1)';
+                timeInfo.style.borderColor = 'rgba(245,158,11,0.3)';
+                timeElement.style.color = '#f59e0b';
+            } else {
+                // Zona berakhir (merah)
+                timeInfo.style.background = 'rgba(239,68,68,0.1)';
+                timeInfo.style.borderColor = 'rgba(239,68,68,0.3)';
+                timeElement.style.color = '#ef4444';
+            }
+        }
+        
+        // Update status tombol absen
+        updateCheckinButton();
+    }
+    
+    // Fungsi untuk update status tombol absen
+    function updateCheckinButton() {
+        let btn = document.getElementById('checkinBtn');
+        let select = document.getElementById('studentSelect');
+        
+        if (btn && select) {
+            let canCheckIn = canStillCheckIn();
+            let isOnTime = isWithinOnTimeDeadline();
+            let studentSelected = select.value !== '';
+            
+            if (!canCheckIn) {
+                btn.disabled = true;
+                btn.textContent = 'Waktu Absen Telah Berakhir (Batas 12:00)';
+            } else if (!studentSelected) {
+                btn.disabled = true;
+                btn.textContent = 'Pilih Nama Dulu';
+            } else {
+                // Cek apakah siswa sudah absen hari ini
+                let today = getCurrentDateString();
+                let selectedStudentNo = parseInt(select.value);
+                let todayAttendance = attendanceDatabase[today] || [];
+                let alreadyCheckedIn = false;
+                
+                for (let i = 0; i < todayAttendance.length; i++) {
+                    if (todayAttendance[i].no === selectedStudentNo) {
+                        alreadyCheckedIn = true;
+                        break;
+                    }
+                }
+                
+                if (alreadyCheckedIn) {
+                    btn.disabled = true;
+                    btn.textContent = 'Sudah Absen Hari Ini';
+                } else {
+                    btn.disabled = false;
+                    if (isOnTime) {
+                        btn.textContent = 'Absen Sekarang';
+                        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+                    } else {
+                        btn.textContent = 'Absen Terlambat';
+                        btn.style.background = 'linear-gradient(135deg,#f59e0b,#d97706)';
+                    }
+                }
+            }
+        }
+    }
+    
+    // Fungsi untuk mengganti tab
+    function switchTab(tabName) {
+        // Update tab buttons
+        let tabButtons = document.querySelectorAll('.tab-btn');
+        for (let i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove('active');
+        }
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+        
+        // Update sections
+        document.getElementById('checkin-section').classList.remove('active');
+        document.getElementById('table-section').classList.remove('active');
+        document.getElementById(`${tabName}-section`).classList.add('active');
+        
+        // Load data untuk tab yang aktif
+        if (tabName === 'checkin') {
+            loadTodayStats();
+        } else if (tabName === 'table') {
+            setDefaultDateInput();
+        }
+    }
+    
+    // Fungsi check-in untuk siswa
+    function checkIn() {
+        let select = document.getElementById('studentSelect');
+        let messageDiv = document.getElementById('statusMessage');
+        
+        if (!select.value) {
+            showMessage('Silakan pilih nama Anda terlebih dahulu!', 'error');
+            return;
+        }
+        
+        if (!canStillCheckIn()) {
+            showMessage('Maaf, waktu absen sudah berakhir. Batas akhir absen adalah jam 12:00 WIB.', 'error');
+            return;
+        }
+        
+        let studentNo = parseInt(select.value);
+        let today = getCurrentDateString();
+        let now = new Date();
+        let timeString = now.toLocaleTimeString('id-ID', { 
+            hour12: false,
+            timeZone: 'Asia/Jakarta'
+        }).substring(0, 5); // HH:MM format
+        
+        // Cek apakah sudah absen hari ini
+        if (!attendanceDatabase[today]) {
+            attendanceDatabase[today] = [];
+        }
+        
+        let alreadyCheckedIn = false;
+        for (let i = 0; i < attendanceDatabase[today].length; i++) {
+            if (attendanceDatabase[today][i].no === studentNo) {
+                alreadyCheckedIn = true;
+                break;
+            }
+        }
+        
+        if (alreadyCheckedIn) {
+            showMessage('Anda sudah melakukan absen hari ini!', 'warning');
+            return;
+        }
+        
+        // Tentukan status berdasarkan waktu
+        let status = getAttendanceStatus(timeString);
+        
+        // Simpan data absen
+        attendanceDatabase[today].push({
+            no: studentNo,
+            status: status,
+            time: timeString
+        });
+        
+        // Tampilkan pesan berhasil
+        let studentName = '';
+        for (let i = 0; i < students.length; i++) {
+            if (students[i].no === studentNo) {
+                studentName = students[i].name;
+                break;
+            }
+        }
+        
+        let statusText = status === 'present' ? 'HADIR TEPAT WAKTU' : 'TERLAMBAT';
+        let messageType = status === 'present' ? 'success' : 'warning';
+        showMessage(`Absen berhasil! ${studentName} - ${statusText} pada ${timeString}`, messageType);
+        
+        // Update statistik hari ini dan tombol
+        loadTodayStats();
+        updateCheckinButton();
+        
+        // Reset pilihan nama dan kembalikan style tombol
+        select.value = '';
+        let btn = document.getElementById('checkinBtn');
+        btn.style.background = 'linear-gradient(135deg,#22c55e,#16a34a)';
+    }
+    
+    // Fungsi untuk menampilkan pesan status
+    function showMessage(text, type) {
+        let messageDiv = document.getElementById('statusMessage');
+        messageDiv.innerHTML = `<div class="status-message ${type}">${text}</div>`;
+        
+        // Hilangkan pesan setelah 5 detik
+        setTimeout(() => {
+            messageDiv.innerHTML = '';
+        }, 5000);
+    }
+    
+    // Fungsi rekursi untuk memproses data absen dan menghitung statistik
+    function processAttendanceRecursively(attendanceData, studentIndex = 0, stats = {present: 0, absent: 0, late: 0, total: 0}) {
+        // Base case: jika sudah memproses semua siswa
+        if (studentIndex >= students.length) {
+            stats.total = students.length;
+            return stats;
+        }
+        
+        let currentStudent = students[studentIndex];
+        let hasAttendance = false;
+        
+        // Cari data absen untuk siswa ini menggunakan for loop
+        for (let i = 0; i < attendanceData.length; i++) {
+            if (attendanceData[i].no === currentStudent.no) {
+                switch(attendanceData[i].status) {
+                    case 'present':
+                        stats.present++;
+                        break;
+                    case 'late':
+                        stats.late++;
+                        break;
+                }
+                hasAttendance = true;
+                break;
+            }
+        }
+        
+        // Jika tidak ada data absen, hitung sebagai absent
+        if (!hasAttendance) {
+            stats.absent++;
+        }
+        
+        // Recursive call untuk siswa berikutnya
+        return processAttendanceRecursively(attendanceData, studentIndex + 1, stats);
+    }
+    
+    // Fungsi untuk load statistik hari ini
+    function loadTodayStats() {
+        let today = getCurrentDateString();
+        let todayData = attendanceDatabase[today] || [];
+        let stats = processAttendanceRecursively(todayData);
+        
+        let statsContainer = document.getElementById('todayStats');
+        let presentPercentage = ((stats.present / stats.total) * 100).toFixed(1);
+        let absentPercentage = ((stats.absent / stats.total) * 100).toFixed(1);
+        let latePercentage = ((stats.late / stats.total) * 100).toFixed(1);
+        
+        statsContainer.innerHTML = `
+            <div class="stat-card">
+                <div class="stat-number" style="color: #22c55e;">${stats.present}</div>
+                <div class="stat-label">Hadir (${presentPercentage}%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #ef4444;">${stats.absent}</div>
+                <div class="stat-label">Belum Absen (${absentPercentage}%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #f59e0b;">${stats.late}</div>
+                <div class="stat-label">Terlambat (${latePercentage}%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: var(--ink);">${stats.total}</div>
+                <div class="stat-label">Total Siswa</div>
+            </div>
+        `;
+    }
+    
+    // Fungsi untuk mengisi dropdown nama siswa
+    function populateStudentSelect() {
+        let select = document.getElementById('studentSelect');
+        let html = '<option value="">-- Pilih Nama Siswa --</option>';
+        
+        for (let i = 0; i < students.length; i++) {
+            html += `<option value="${students[i].no}">${students[i].no}. ${students[i].name}</option>`;
+        }
+        
+        select.innerHTML = html;
+        select.addEventListener('change', updateCheckinButton);
+    }
+    
+    // Fungsi untuk set default tanggal di input
+    function setDefaultDateInput() {
+        let dateInput = document.getElementById('dateInput');
+        if (dateInput) {
+            dateInput.value = getCurrentDateString();
+            // Auto load data untuk hari ini
+            loadTableData();
+        }
+    }
+    
+    // Fungsi untuk load data tabel
+    function loadTableData() {
+        let dateInput = document.getElementById('dateInput');
+        let selectedDate = dateInput.value;
+        
+        if (!selectedDate) {
+            selectedDate = getCurrentDateString();
+            dateInput.value = selectedDate;
+        }
+        
+        displayAttendanceTable([selectedDate]);
+    }
+    
+    // Fungsi untuk load data minggu ini
+    function loadWeekData() {
+        let today = new Date();
+        let startOfWeek = new Date(today);
+        let dayOfWeek = today.getDay();
+        let diff = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); // Senin sebagai hari pertama
+        startOfWeek.setDate(diff);
+        
+        let weekDates = [];
+        for (let i = 0; i < 7; i++) {
+            let date = new Date(startOfWeek);
+            date.setDate(startOfWeek.getDate() + i);
+            let dateString = date.getFullYear() + '-' + 
+                           String(date.getMonth() + 1).padStart(2, '0') + '-' + 
+                           String(date.getDate()).padStart(2, '0');
+            weekDates.push(dateString);
+        }
+        
+        displayAttendanceTable(weekDates);
+    }
+    
+    // Fungsi untuk menampilkan tabel absen
+    function displayAttendanceTable(dates) {
+        let tableContainer = document.getElementById('tableContainer');
+        let html = '<table class="attendance-table"><thead><tr><th>No</th><th>Nama</th>';
+        
+        // Header tanggal
+        for (let i = 0; i < dates.length; i++) {
+            let date = new Date(dates[i]);
+            let dateStr = date.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit' });
+            html += `<th>${dateStr}</th>`;
+        }
+        html += '</tr></thead><tbody>';
+        
+        // Data siswa
+        for (let i = 0; i < students.length; i++) {
+            let student = students[i];
+            html += `<tr><td>${student.no}</td><td>${student.name}</td>`;
+            
+            // Status untuk setiap tanggal
+            for (let j = 0; j < dates.length; j++) {
+                let date = dates[j];
+                let dayData = attendanceDatabase[date] || [];
+                let status = 'not-recorded';
+                let time = '';
+                
+                // Cari status siswa untuk tanggal ini
+                for (let k = 0; k < dayData.length; k++) {
+                    if (dayData[k].no === student.no) {
+                        status = dayData[k].status;
+                        time = dayData[k].time || '';
+                        break;
+                    }
+                }
+                
+                let statusText = '';
+                let statusClass = '';
+                switch(status) {
+                    case 'present':
+                        statusText = `✓ ${time}`;
+                        statusClass = 'status-present';
+                        break;
+                    case 'late':
+                        statusText = `⚠ ${time}`;
+                        statusClass = 'status-late';
+                        break;
+                    case 'absent':
+                        statusText = '✗';
+                        statusClass = 'status-absent';
+                        break;
+                    default:
+                        statusText = '-';
+                        statusClass = 'status-not-recorded';
+                }
+                
+                html += `<td><span class="${statusClass}">${statusText}</span></td>`;
+            }
+            html += '</tr>';
+        }
+        
+        html += '</tbody></table>';
+        tableContainer.innerHTML = html;
+        
+        // Hitung dan tampilkan statistik periode
+        calculatePeriodStats(dates);
+    }
+    
+    // Fungsi untuk menghitung statistik periode
+    function calculatePeriodStats(dates) {
+        let totalPresent = 0, totalAbsent = 0, totalLate = 0, totalPossible = 0;
+        
+        for (let i = 0; i < dates.length; i++) {
+            let date = dates[i];
+            let dayData = attendanceDatabase[date] || [];
+            let dayStats = processAttendanceRecursively(dayData);
+            
+            totalPresent += dayStats.present;
+            totalAbsent += dayStats.absent;
+            totalLate += dayStats.late;
+            totalPossible += dayStats.total;
+        }
+        
+        let statsContainer = document.getElementById('periodStats');
+        let presentPercentage = totalPossible > 0 ? ((totalPresent / totalPossible) * 100).toFixed(1) : '0.0';
+        let absentPercentage = totalPossible > 0 ? ((totalAbsent / totalPossible) * 100).toFixed(1) : '0.0';
+        let latePercentage = totalPossible > 0 ? ((totalLate / totalPossible) * 100).toFixed(1) : '0.0';
+        
+        let periodText = dates.length === 1 ? 'Hari Ini' : `${dates.length} Hari`;
+        
+        statsContainer.innerHTML = `
+            <div class="stat-card">
+                <div class="stat-number" style="color: #22c55e;">${totalPresent}</div>
+                <div class="stat-label">Total Hadir (${presentPercentage}%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #ef4444;">${totalAbsent}</div>
+                <div class="stat-label">Total Absent (${absentPercentage}%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: #f59e0b;">${totalLate}</div>
+                <div class="stat-label">Total Terlambat (${latePercentage}%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" style="color: var(--ink);">${dates.length}</div>
+                <div class="stat-label">${periodText}</div>
+            </div>
+        `;
+    }
+    
+    // Inisialisasi saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeAttendanceDatabase();
+        populateStudentSelect();
+        loadTodayStats();
+        
+        // Update waktu setiap detik
+        updateCurrentTime();
+        setInterval(updateCurrentTime, 1000);
+    });
+
+    // Progress
+    const progressBar=document.getElementById('progressBar');
+    addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;progressBar.style.width=(h>0?(scrollY/h)*100:0)+'%';});
+    
+    // Particles monokrom
+    const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+    function resize(){canvas.width=innerWidth;canvas.height=innerHeight}
+    resize();
+    const ps=Array.from({length:90},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*2+0.8,a:Math.random()*.5+.2}));
+    (function loop(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=0;i<ps.length;i++){
+        const p=ps[i];
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.x<0||p.x>canvas.width)p.vx*=-1;
+        if(p.y<0||p.y>canvas.height)p.vy*=-1;
+        ctx.fillStyle=`rgba(255,255,255,${p.a})`;
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+        for(let j=i+1;j<ps.length;j++){
+          const q=ps[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.hypot(dx,dy);
+          if(d<140){ctx.strokeStyle='rgba(255,255,255,0.12)';ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+        }
+      }
+      requestAnimationFrame(loop);
+    })();
+    addEventListener('resize',()=>{resize();resizeHero();});
+    
+    // Hero waves
+    const hero3d=document.getElementById('hero3d'),hctx=hero3d.getContext('2d');
+    function resizeHero(){hero3d.width=innerWidth;hero3d.height=420}
+    resizeHero();
+    const waves=Array.from({length:5},(_,i)=>({y:i*70,amp:28+i*6,f:.018-i*.002,s:.45+i*.15,ph:Math.random()*6.28}));
+    (function draw(){
+      hctx.clearRect(0,0,hero3d.width,hero3d.height);
+      const t=Date.now()*0.001;
+      waves.forEach((w,i)=>{
+        hctx.beginPath();hctx.moveTo(0,hero3d.height/2+w.y);
+        for(let x=0;x<=hero3d.width;x+=5){
+          const y=hero3d.height/2+w.y+Math.sin(x*w.f+t*w.s+w.ph)*w.amp;
+          hctx.lineTo(x,y);
+        }
+        hctx.strokeStyle=`rgba(255,255,255,${0.4-i*0.06})`;hctx.lineWidth=2;hctx.stroke();
+      });
+      requestAnimationFrame(draw);
+    })();
+    
+    // Reveal on scroll
+    let ticking=false;
+    function requestTick(){if(!ticking){requestAnimationFrame(updateInView);ticking=true}};
+    function updateInView(){
+      const th=100;
+      document.querySelectorAll('.student-card').forEach(c=>{
+        const r=c.getBoundingClientRect();
+        const inV=r.top<innerHeight-th&&r.bottom>th;
+        if(inV)c.classList.add('reveal');
+        else c.classList.remove('reveal')
+      });
+      ticking=false;
+    }
+    requestTick();
+    addEventListener('scroll',requestTick);
+  </script>
+</body>
+</html>
